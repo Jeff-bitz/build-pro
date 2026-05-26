@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildPro — Construction Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --bg4: #22222f;
+  --border: #2a2a3a;
+  --border2: #353548;
+  --accent: #f0a500;
+  --accent2: #ff6b35;
+  --accent3: #00d4aa;
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --danger: #ff4466;
+  --success: #00d4aa;
+  --warning: #f0a500;
+  --sidebar-w: 240px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── LOGIN PAGE ─── */
+#login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+}
+
+#login-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(240,165,0,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(0,212,170,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(900px, 95vw);
+  min-height: 560px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  background: var(--bg3);
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-brand::after {
+  content: 'BP';
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-size: 160px;
+  font-weight: 800;
+  color: rgba(240,165,0,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.brand-name span { color: var(--accent); }
+
+.brand-tagline {
+  font-size: 13px;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  font-family: 'DM Mono', monospace;
+}
+
+.brand-desc {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.brand-desc span { color: var(--accent); }
+
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand-feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.feat-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.login-form-panel {
+  background: var(--bg2);
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.login-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 36px;
+  font-family: 'DM Mono', monospace;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: 'Syne', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 2px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group select option { background: var(--bg3); }
+
+.btn {
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  width: 100%;
+}
+
+.btn-primary:hover { background: #ffc233; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text);
+}
+
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--accent3);
+  color: #000;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 11px;
+}
+
+.login-error {
+  background: rgba(255,68,102,0.1);
+  border: 1px solid rgba(255,68,102,0.3);
+  color: var(--danger);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+  border-radius: 2px;
+}
+
+/* ─── APP SHELL ─── */
+#app { display: none; min-height: 100vh; }
+
+/* ─── TOP NAVBAR ─── */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 100;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+}
+
+.topbar-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #000;
+}
+
+.topbar-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.topbar-name span { color: var(--accent); }
+
+.topbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.topbar-page-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
+  flex: 1;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  border-radius: 50%;
+}
+
+.user-info { line-height: 1.2; }
+
+.user-name { font-size: 13px; font-weight: 600; }
+
+.user-role {
+  font-size: 10px;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 90;
+  padding: 20px 0;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); }
+
+.nav-section {
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+  padding: 12px 8px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  border-radius: 0 2px 2px 0;
+  margin-bottom: 1px;
+}
+
+.nav-item:hover { color: var(--text); background: var(--bg3); }
+
+.nav-item.active {
+  color: var(--accent);
+  background: rgba(240,165,0,0.08);
+  border-left-color: var(--accent);
+}
+
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  margin-left: var(--sidebar-w);
+  margin-top: 56px;
+  padding: 28px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ─── DASHBOARD ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page-title span { color: var(--accent); }
+
+.page-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-family: 'DM Mono', monospace;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.stat-card.gold::before { background: var(--accent); }
+.stat-card.teal::before { background: var(--accent3); }
+.stat-card.orange::before { background: var(--accent2); }
+.stat-card.red::before { background: var(--danger); }
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.stat-value.currency { font-size: 20px; }
+
+.stat-change {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 6px;
+  font-family: 'DM Mono', monospace;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-body { padding: 20px; }
+
+/* ─── TABLE ─── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+tbody tr:hover { background: var(--bg3); }
+tbody tr:last-child { border-bottom: none; }
+
+tbody td {
+  padding: 11px 14px;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  border-radius: 2px;
+}
+
+.badge-success { background: rgba(0,212,170,0.15); color: var(--accent3); }
+.badge-warning { background: rgba(240,165,0,0.15); color: var(--accent); }
+.badge-danger  { background: rgba(255,68,102,0.15); color: var(--danger); }
+.badge-info    { background: rgba(100,149,237,0.15); color: #6495ed; }
+
+/* ─── SECTION PAGES ─── */
+.section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-left { display: flex; gap: 10px; align-items: center; }
+.toolbar-right { display: flex; gap: 10px; align-items: center; }
+
+.search-input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: 'Syne', sans-serif;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s;
+  border-radius: 2px;
+}
+
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text3); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  width: min(560px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 2px;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title { font-size: 16px; font-weight: 700; }
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text2);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+}
+
+.modal-close:hover { color: var(--danger); }
+
+.modal-body { padding: 24px; }
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ─── NET PROFIT (admin only) ─── */
+.profit-card {
+  background: linear-gradient(135deg, var(--bg3) 0%, rgba(240,165,0,0.05) 100%);
+  border: 1px solid rgba(240,165,0,0.3);
+  padding: 28px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profit-card::after {
+  content: 'KES';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  font-weight: 800;
+  color: rgba(240,165,0,0.05);
+  font-family: 'DM Mono', monospace;
+}
+
+.profit-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+}
+
+.profit-value {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--accent);
+}
+
+.profit-breakdown {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.profit-item {
+  font-size: 12px;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+}
+
+.profit-item span { color: var(--text); }
+
+/* ─── USER MANAGEMENT ─── */
+.permission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.perm-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 2px;
+  transition: border-color 0.15s;
+}
+
+.perm-checkbox:hover { border-color: var(--border2); }
+
+.perm-checkbox input { accent-color: var(--accent); }
+
+/* ─── EMPTY STATE ─── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; }
+
+/* ─── TOAST ─── */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  padding: 14px 20px;
+  font-size: 13px;
+  z-index: 999;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s;
+  border-radius: 2px;
+  max-width: 320px;
+}
+
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.success { border-left: 3px solid var(--accent3); }
+#toast.error { border-left: 3px solid var(--danger); }
+
+/* ─── ACCESS DENIED ─── */
+.access-denied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--text3);
+  text-align: center;
+  gap: 12px;
+}
+
+.access-denied .icon { font-size: 48px; }
+.access-denied h3 { font-size: 18px; color: var(--text2); }
+.access-denied p { font-size: 13px; font-family: 'DM Mono', monospace; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-240px); width: 240px; }
+  .sidebar.open { transform: translateX(0); --sidebar-w: 240px; }
+  .login-grid { grid-template-columns: 1fr; }
+  .login-brand { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN PAGE
+═══════════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-grid">
+    <div class="login-brand">
+      <div>
+        <div class="brand-logo">
+          <div class="brand-icon">B</div>
+          <div>
+            <div class="brand-name">Build<span>Pro</span></div>
+            <div class="brand-tagline">Construction Management</div>
+          </div>
+        </div>
+      </div>
+      <div class="brand-desc">
+        Manage projects,<br>teams & finances<br><span>in one place.</span>
+      </div>
+      <div class="brand-features">
+        <div class="brand-feat"><div class="feat-dot"></div>Project & site tracking</div>
+        <div class="brand-feat"><div class="feat-dot"></div>Employee & supplier management</div>
+        <div class="brand-feat"><div class="feat-dot"></div>Financial reporting & net profit</div>
+        <div class="brand-feat"><div class="feat-dot"></div>Role-based access control</div>
+      </div>
+    </div>
+    <div class="login-form-panel">
+      <div class="login-title">Sign in</div>
+      <div class="login-sub">Enter your credentials to continue</div>
+      <div class="login-error" id="login-error">Invalid username or password.</div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="e.g. admin" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">Sign In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     APP
+═══════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-icon">B</div>
+      <div class="topbar-name">Build<span>Pro</span></div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-page-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="user-badge">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">Admin</div>
+          <div class="user-role" id="user-display-role">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="nav-section">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="nav-icon">⬡</span> Dashboard
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Operations</div>
+      <div class="nav-item" onclick="showPage('projects')">
+        <span class="nav-icon">◈</span> Projects
+      </div>
+      <div class="nav-item" onclick="showPage('clients')">
+        <span class="nav-icon">◎</span> Clients
+      </div>
+      <div class="nav-item" onclick="showPage('employees')">
+        <span class="nav-icon">◉</span> Employees
+      </div>
+      <div class="nav-item" onclick="showPage('suppliers')">
+        <span class="nav-icon">◫</span> Suppliers
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item" onclick="showPage('materials')">
+        <span class="nav-icon">▣</span> Materials
+      </div>
+      <div class="nav-item" onclick="showPage('equipment')">
+        <span class="nav-icon">⬔</span> Equipment
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Finance</div>
+      <div class="nav-item" id="nav-payments" onclick="showPage('payments')">
+        <span class="nav-icon">◈</span> Payments
+      </div>
+    </div>
+    <div class="nav-section" id="nav-admin-section">
+      <div class="nav-section-label">Admin</div>
+      <div class="nav-item" onclick="showPage('reports')">
+        <span class="nav-icon">◈</span> Reports
+      </div>
+      <div class="nav-item" onclick="showPage('users')">
+        <span class="nav-icon">◎</span> User Management
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">Dashboard <span>Overview</span></div>
+        <div class="page-sub">Welcome back — here's what's happening</div>
+      </div>
+
+      <!-- Admin-only net profit -->
+      <div id="profit-section" style="display:none">
+        <div class="profit-card">
+          <div class="profit-label">Net Profit</div>
+          <div class="profit-value" id="profit-value">KES 0</div>
+          <div class="profit-breakdown">
+            <div class="profit-item">Total Revenue: <span id="profit-revenue">KES 0</span></div>
+            <div class="profit-item">Supplier Payments: <span id="profit-supplier">KES 0</span></div>
+            <div class="profit-item">Employee Payments: <span id="profit-employee">KES 0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card gold">
+          <div class="stat-label">Active Projects</div>
+          <div class="stat-value" id="stat-projects">—</div>
+          <div class="stat-change">Total projects in system</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-label">Employees</div>
+          <div class="stat-value" id="stat-employees">—</div>
+          <div class="stat-change">Registered staff</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-label">Suppliers</div>
+          <div class="stat-value" id="stat-suppliers">—</div>
+          <div class="stat-change">Active suppliers</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">Equipment</div>
+          <div class="stat-value" id="stat-equipment">—</div>
+          <div class="stat-change">Total equipment</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Projects</div>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Project</th><th>Client</th><th>Budget</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-projects-body">
+                  <tr><td colspan="4"><div class="empty-state"><div class="empty-text">Loading...</div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Stats</div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px" id="quick-stats">
+              <div style="font-size:13px;color:var(--text3)">Loading stats...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS ── -->
+    <div class="page" id="page-projects">
+      <div class="page-header">
+        <div class="page-title">Projects</div>
+        <div class="page-sub">All construction projects</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search projects..." oninput="filterTable('projects-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-project-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-project');document.querySelector('#modal-project .modal-title').textContent='Add Project';document.querySelector('#modal-project .btn-primary').setAttribute('onclick','submitProject()');openModal('modal-project')">+ Add Project</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="projects-table">
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Location</th><th>Client</th>
+              <th>Start</th><th>End</th><th>Budget</th><th>Paid</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="projects-body">
+              <tr><td colspan="9"><div class="empty-state"><div class="empty-icon">◈</div><div class="empty-text">No projects yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CLIENTS ── -->
+    <div class="page" id="page-clients">
+      <div class="page-header">
+        <div class="page-title">Clients</div>
+        <div class="page-sub">Client directory</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search clients..." oninput="filterTable('clients-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-client-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-client');document.querySelector('#modal-client .modal-title').textContent='Add Client';document.querySelector('#modal-client .btn-primary').setAttribute('onclick','submitClient()');openModal('modal-client')">+ Add Client</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="clients-table">
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Address</th><th>Email</th><th>Phone</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="clients-body">
+              <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">◎</div><div class="empty-text">No clients yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EMPLOYEES ── -->
+    <div class="page" id="page-employees">
+      <div class="page-header">
+        <div class="page-title">Employees</div>
+        <div class="page-sub">Staff directory</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search employees..." oninput="filterTable('employees-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-employee-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-employee');document.querySelector('#modal-employee .modal-title').textContent='Add Employee';document.querySelector('#modal-employee .btn-primary').setAttribute('onclick','submitEmployee()');openModal('modal-employee')">+ Add Employee</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="employees-table">
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Category</th><th>Job Title</th><th>Hire Date</th><th>Payment Cycle</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="employees-body">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">◉</div><div class="empty-text">No employees yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUPPLIERS ── -->
+    <div class="page" id="page-suppliers">
+      <div class="page-header">
+        <div class="page-title">Suppliers</div>
+        <div class="page-sub">Supplier directory</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search suppliers..." oninput="filterTable('suppliers-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-supplier-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-supplier');document.querySelector('#modal-supplier .modal-title').textContent='Add Supplier';document.querySelector('#modal-supplier .btn-primary').setAttribute('onclick','submitSupplier()');openModal('modal-supplier')">+ Add Supplier</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="suppliers-table">
+            <thead><tr>
+              <th>ID</th><th>Company</th><th>Reg No.</th><th>Contact</th><th>Email</th><th>Phone</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="suppliers-body">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">◫</div><div class="empty-text">No suppliers yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MATERIALS ── -->
+    <div class="page" id="page-materials">
+      <div class="page-header">
+        <div class="page-title">Materials</div>
+        <div class="page-sub">Material inventory</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search materials..." oninput="filterTable('materials-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-material-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-material');document.querySelector('#modal-material .modal-title').textContent='Add Material';document.querySelector('#modal-material .btn-primary').setAttribute('onclick','submitMaterial()');openModal('modal-material')">+ Add Material</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="materials-table">
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Category</th><th>Units</th><th>Unit Price</th><th>Supplier</th><th>Total Price</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="materials-body">
+              <tr><td colspan="8"><div class="empty-state"><div class="empty-icon">▣</div><div class="empty-text">No materials yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EQUIPMENT ── -->
+    <div class="page" id="page-equipment">
+      <div class="page-header">
+        <div class="page-title">Equipment</div>
+        <div class="page-sub">Equipment register</div>
+      </div>
+      <div class="section-toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" placeholder="Search equipment..." oninput="filterTable('equipment-table', this.value)">
+        </div>
+        <div class="toolbar-right" id="btn-add-equipment-wrap">
+          <button class="btn btn-primary btn-sm" onclick="resetModal('modal-equipment');document.querySelector('#modal-equipment .modal-title').textContent='Add Equipment';document.querySelector('#modal-equipment .btn-primary').setAttribute('onclick','submitEquipment()');openModal('modal-equipment')">+ Add Equipment</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table id="equipment-table">
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Serial No.</th><th>Purchase Date</th><th>Last Service</th><th>Supplier</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="equipment-body">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⬔</div><div class="empty-text">No equipment yet</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAYMENTS ── -->
+    <div class="page" id="page-payments">
+      <div class="page-header">
+        <div class="page-title">Payments</div>
+        <div class="page-sub">Financial transactions</div>
+      </div>
+      <div id="payments-content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px" id="payment-stats">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card" id="supplier-payments-card">
+            <div class="card-header">
+              <div class="card-title">Supplier Payments</div>
+              <button class="btn btn-primary btn-sm" id="btn-add-supplier-payment" onclick="openModal('modal-supplier-payment')">+ Add</button>
+            </div>
+            <div style="padding:0">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Txn ID</th><th>Date</th><th>Amount</th><th>Supplier</th><th>Method</th><th>Status</th></tr></thead>
+                  <tbody id="supplier-payments-body">
+                    <tr><td colspan="6"><div class="empty-state"><div class="empty-text">No records</div></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="employee-payments-card">
+            <div class="card-header">
+              <div class="card-title">Employee Payments</div>
+              <button class="btn btn-primary btn-sm" id="btn-add-employee-payment" onclick="openModal('modal-employee-payment')">+ Add</button>
+            </div>
+            <div style="padding:0">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Txn ID</th><th>Date</th><th>Amount</th><th>Employee</th><th>Method</th><th>Status</th></tr></thead>
+                  <tbody id="employee-payments-body">
+                    <tr><td colspan="6"><div class="empty-state"><div class="empty-text">No records</div></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="payments-denied" style="display:none">
+        <div class="access-denied">
+          <div class="icon">🔒</div>
+          <h3>Access Restricted</h3>
+          <p>You do not have permission to view payment records.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div class="page" id="page-reports">
+      <div class="page-header">
+        <div class="page-title">Reports <span>&amp; Analytics</span></div>
+        <div class="page-sub">Admin-only financial and operational reports</div>
+      </div>
+      <div id="reports-content">
+
+        <!-- Report Tabs -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="report-tabs">
+          <button class="btn btn-primary btn-sm" onclick="loadReport('client-budget')">Client Budget</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('employee-category')">Employee Categories</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('supplier-materials')">Supplier Materials</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('project-profit')">Project Profit</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('supplier-equipment')">Supplier Equipment</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('budget-ranking')">Budget Ranking</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('payment-running-total')">Payment Totals</button>
+          <button class="btn btn-secondary btn-sm" onclick="showProjectSummaryInput()">Project Summary</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('active-sessions')">Active Sessions</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadReport('table-sizes')">Table Sizes</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadExplainPlan()">Query Optimizer</button>
+        </div>
+
+        <!-- Report Display -->
+        <div class="card" id="report-card" style="display:none">
+          <div class="card-header">
+            <div class="card-title" id="report-title">Report</div>
+            <button class="btn btn-secondary btn-sm" onclick="exportReport()">Export CSV</button>
+          </div>
+          <div style="padding:0">
+            <div class="table-wrap">
+              <table id="report-table">
+                <thead id="report-thead"></thead>
+                <tbody id="report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="report-empty" style="text-align:center;padding:60px;color:var(--text3)">
+          <div style="font-size:48px;margin-bottom:12px">◈</div>
+          <div>Select a report above to view data</div>
+        </div>
+
+        <!-- Query Optimizer / Explain Plan -->
+        <div id="explain-plan-section" style="display:none;margin-top:16px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Query Optimizer — Explain Plan</div>
+            </div>
+            <div class="card-body">
+              <div id="explain-content">
+                <div style="margin-bottom:16px">
+                  <div style="font-size:13px;color:var(--text2);font-family:'DM Mono',monospace;margin-bottom:12px">
+                    Analyzing: SELECT projects JOIN clients WHERE budget > 1,000,000
+                  </div>
+                  <div id="index-status" style="padding:10px 14px;border-radius:2px;font-size:13px;margin-bottom:16px"></div>
+                </div>
+                <div class="table-wrap">
+                  <table id="explain-table">
+                    <thead><tr>
+                      <th>Operation</th><th>Options</th><th>Object</th><th>Cost</th><th>Rows (Est.)</th>
+                    </tr></thead>
+                    <tbody id="explain-tbody">
+                      <tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text3)">Loading...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Summary via Stored Procedure -->
+        <div id="project-summary-section" style="display:none;margin-top:16px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Project Summary — Stored Procedure</div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;gap:10px;margin-bottom:20px">
+                <input id="summary-project-id" class="search-input" placeholder="Enter Project ID e.g. P001" style="width:240px">
+                <button class="btn btn-primary btn-sm" onclick="fetchProjectSummary()">Get Summary</button>
+              </div>
+              <div id="summary-result" style="display:none">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+                  <div class="stat-card gold">
+                    <div class="stat-label">Project</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:8px" id="sum-name">—</div>
+                  </div>
+                  <div class="stat-card teal">
+                    <div class="stat-label">Client</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:8px" id="sum-client">—</div>
+                  </div>
+                  <div class="stat-card gold">
+                    <div class="stat-label">Total Budget</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:8px" id="sum-budget">—</div>
+                  </div>
+                  <div class="stat-card teal">
+                    <div class="stat-label">Amount Paid</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:8px" id="sum-paid">—</div>
+                  </div>
+                  <div class="stat-card orange">
+                    <div class="stat-label">Amount Remaining</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:8px" id="sum-remaining">—</div>
+                  </div>
+                </div>
+              </div>
+              <div id="summary-error" style="display:none;color:var(--danger);font-size:13px;margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div id="reports-denied" style="display:none">
+        <div class="access-denied">
+          <div class="icon">🔒</div>
+          <h3>Admin Only</h3>
+          <p>Only administrators can view reports.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USER MANAGEMENT ── -->
+    <div class="page" id="page-users">
+      <div class="page-header">
+        <div class="page-title">User <span>Management</span></div>
+        <div class="page-sub">Manage system users and permissions</div>
+      </div>
+      <div id="users-content">
+        <div class="section-toolbar">
+          <div class="toolbar-left"></div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary btn-sm" onclick="openModal('modal-user')">+ Add User</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="users-table">
+              <thead><tr>
+                <th>Username</th><th>Full Name</th><th>Role</th><th>Permissions</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div id="users-denied" style="display:none">
+        <div class="access-denied">
+          <div class="icon">🔒</div>
+          <h3>Admin Only</h3>
+          <p>Only administrators can manage users.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════ -->
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="modal-project">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Project</div>
+      <button class="modal-close" onclick="closeModal('modal-project')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Project ID</label><input id="p-id" placeholder="e.g. P007"></div>
+        <div class="form-group"><label>Project Name</label><input id="p-name" placeholder="Project name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Site Location</label><input id="p-location" placeholder="Location"></div>
+        <div class="form-group"><label>Client ID</label><input id="p-client" placeholder="e.g. C001"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Start Date</label><input type="date" id="p-start"></div>
+        <div class="form-group"><label>End Date</label><input type="date" id="p-end"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Total Budget (KES)</label><input type="number" id="p-budget" placeholder="0"></div>
+        <div class="form-group"><label>Amount Paid (KES)</label><input type="number" id="p-paid" placeholder="0"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-project')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitProject()">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="modal-overlay" id="modal-client">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Client</div>
+      <button class="modal-close" onclick="closeModal('modal-client')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Client ID</label><input id="c-id" placeholder="e.g. C007"></div>
+        <div class="form-group"><label>Full Name</label><input id="c-name" placeholder="Client name"></div>
+      </div>
+      <div class="form-group"><label>Address</label><input id="c-address" placeholder="Physical address"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input id="c-email" type="email" placeholder="email@example.com"></div>
+        <div class="form-group"><label>Phone</label><input id="c-phone" placeholder="+254 7XX XXX XXX"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-client')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitClient()">Save Client</button>
+    </div>
+  </div>
+</div>
+
+<!-- Employee Modal -->
+<div class="modal-overlay" id="modal-employee">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Employee</div>
+      <button class="modal-close" onclick="closeModal('modal-employee')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Employee ID</label><input id="e-id" placeholder="e.g. E074"></div>
+        <div class="form-group"><label>First Name</label><input id="e-fname" placeholder="First name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Last Name</label><input id="e-lname" placeholder="Last name"></div>
+        <div class="form-group"><label>Staff Category</label>
+          <select id="e-category">
+            <option value="">Select category</option>
+            <option>Engineer</option><option>Supervisor</option>
+            <option>Technician</option><option>Labourer</option><option>Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Job Title</label><input id="e-title" placeholder="Job title"></div>
+        <div class="form-group"><label>Reg. Number</label><input id="e-reg" placeholder="Registration no."></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Hire Date</label><input type="date" id="e-hire"></div>
+        <div class="form-group"><label>Payment Cycle</label>
+          <select id="e-cycle">
+            <option value="">Select cycle</option>
+            <option>Weekly</option><option>Monthly</option><option>Daily</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-employee')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitEmployee()">Save Employee</button>
+    </div>
+  </div>
+</div>
+
+<!-- Supplier Modal -->
+<div class="modal-overlay" id="modal-supplier">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Supplier</div>
+      <button class="modal-close" onclick="closeModal('modal-supplier')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Supplier ID</label><input id="s-id" placeholder="e.g. S021"></div>
+        <div class="form-group"><label>Company Name</label><input id="s-name" placeholder="Company name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Reg. Number</label><input id="s-reg" placeholder="Registration no."></div>
+        <div class="form-group"><label>Contact Person</label><input id="s-contact" placeholder="Contact name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input id="s-email" type="email" placeholder="email@company.com"></div>
+        <div class="form-group"><label>Phone</label><input id="s-phone" placeholder="+254 7XX XXX XXX"></div>
+      </div>
+      <div class="form-group"><label>Physical Address</label><input id="s-address" placeholder="Address"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-supplier')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSupplier()">Save Supplier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Material Modal -->
+<div class="modal-overlay" id="modal-material">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Material</div>
+      <button class="modal-close" onclick="closeModal('modal-material')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Material ID</label><input id="m-id" placeholder="e.g. M075"></div>
+        <div class="form-group"><label>Material Name</label><input id="m-name" placeholder="Material name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Category</label><input id="m-category" placeholder="e.g. Steel, Cement"></div>
+        <div class="form-group"><label>Supplier ID</label><input id="m-supplier" placeholder="e.g. S001"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Units</label><input type="number" id="m-units" placeholder="0"></div>
+        <div class="form-group"><label>Unit Price (KES)</label><input type="number" id="m-price" placeholder="0.00"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-material')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitMaterial()">Save Material</button>
+    </div>
+  </div>
+</div>
+
+<!-- Equipment Modal -->
+<div class="modal-overlay" id="modal-equipment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Equipment</div>
+      <button class="modal-close" onclick="closeModal('modal-equipment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Equipment ID</label><input id="eq-id" placeholder="e.g. EQ031"></div>
+        <div class="form-group"><label>Equipment Name</label><input id="eq-name" placeholder="Equipment name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Serial Number</label><input id="eq-serial" placeholder="Serial no."></div>
+        <div class="form-group"><label>Supplier ID</label><input id="eq-supplier" placeholder="e.g. S001"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Purchase Date</label><input type="date" id="eq-purchase"></div>
+        <div class="form-group"><label>Last Service Date</label><input type="date" id="eq-service"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-equipment')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitEquipment()">Save Equipment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Supplier Payment Modal -->
+<div class="modal-overlay" id="modal-supplier-payment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Supplier Payment</div>
+      <button class="modal-close" onclick="closeModal('modal-supplier-payment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Transaction ID</label><input id="sp-id" placeholder="e.g. TR021"></div>
+        <div class="form-group"><label>Supplier ID</label><input id="sp-supplier" placeholder="e.g. S001"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Amount (KES)</label><input type="number" id="sp-amount" placeholder="0.00"></div>
+        <div class="form-group"><label>Date</label><input type="date" id="sp-date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Payment Method</label>
+          <select id="sp-method">
+            <option>Bank Transfer</option><option>Cash</option><option>Cheque</option><option>M-Pesa</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Status</label>
+          <select id="sp-status">
+            <option>Cleared</option><option>Pending</option><option>Failed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-supplier-payment')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSupplierPayment()">Save Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Employee Payment Modal -->
+<div class="modal-overlay" id="modal-employee-payment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Employee Payment</div>
+      <button class="modal-close" onclick="closeModal('modal-employee-payment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Employee ID</label><input id="ep-employee" placeholder="e.g. E001"></div>
+        <div class="form-group"><label>Amount (KES)</label><input type="number" id="ep-amount" placeholder="0.00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date" id="ep-date"></div>
+        <div class="form-group"><label>Payment Method</label>
+          <select id="ep-method">
+            <option>Bank Transfer</option><option>Cash</option><option>M-Pesa</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Status</label>
+        <select id="ep-status">
+          <option>Cleared</option><option>Pending</option><option>Failed</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-employee-payment')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitEmployeePayment()">Save Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Modal -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add User</div>
+      <button class="modal-close" onclick="closeModal('modal-user')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Username</label><input id="u-username" placeholder="e.g. hr1"></div>
+        <div class="form-group"><label>Full Name</label><input id="u-name" placeholder="Full name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Password</label><input type="password" id="u-password" placeholder="••••••••"></div>
+        <div class="form-group"><label>Role</label>
+          <select id="u-role" onchange="updatePermUI()">
+            <option value="hr">HR</option>
+            <option value="secretary">Secretary</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Permissions</label>
+        <div class="permission-grid" id="perm-grid">
+          <label class="perm-checkbox"><input type="checkbox" value="view_projects" checked> View Projects</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_projects"> Input Projects</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_employees" checked> View Employees</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_employees"> Input Employees</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_clients" checked> View Clients</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_clients"> Input Clients</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_suppliers" checked> View Suppliers</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_suppliers"> Input Suppliers</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_materials" checked> View Materials</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_materials"> Input Materials</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_equipment" checked> View Equipment</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_equipment"> Input Equipment</label>
+          <label class="perm-checkbox"><input type="checkbox" value="view_payments"> View Payments</label>
+          <label class="perm-checkbox"><input type="checkbox" value="input_payments"> Input Payments</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-user')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitUser()">Save User</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const API = 'http://localhost:3000/api';
+
+// Default users — in production these come from the backend
+let USERS = [
+  { username: 'admin', password: 'admin123', name: 'Administrator', role: 'admin',
+    permissions: ['all'] },
+  { username: 'secretary', password: 'sec123', name: 'Secretary', role: 'secretary',
+    permissions: ['view_projects','input_projects','view_clients','input_clients',
+                  'view_employees','input_employees','view_suppliers','input_suppliers',
+                  'view_materials','input_materials','view_equipment','input_equipment'] },
+  { username: 'hr1', password: 'hr123', name: 'HR Officer 1', role: 'hr',
+    permissions: ['view_projects','view_clients','view_employees','view_suppliers',
+                  'view_materials','view_equipment'] },
+  { username: 'hr2', password: 'hr123', name: 'HR Officer 2', role: 'hr',
+    permissions: ['view_projects','view_clients','view_employees','view_suppliers',
+                  'view_materials','view_equipment'] },
+  { username: 'hr3', password: 'hr123', name: 'HR Officer 3', role: 'hr',
+    permissions: ['view_projects','view_clients','view_employees','view_suppliers',
+                  'view_materials','view_equipment'] },
+  { username: 'hr4', password: 'hr123', name: 'HR Officer 4', role: 'hr',
+    permissions: ['view_projects','view_clients','view_employees','view_suppliers',
+                  'view_materials','view_equipment'] },
+  { username: 'hr5', password: 'hr123', name: 'HR Officer 5', role: 'hr',
+    permissions: ['view_projects','view_clients','view_employees','view_suppliers',
+                  'view_materials','view_equipment'] }
+];
+
+let currentUser = null;
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+async function doLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      document.getElementById('login-error').style.display = 'block';
+      return;
+    }
+    localStorage.setItem('token', data.token);
+    const user = data.user;
+    currentUser = {
+      username: user.username,
+      name: user.full_name,
+      role: user.role,
+      permissions: user.permissions ? user.permissions.split(',') : []
+    };
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('user-display-name').textContent = user.full_name;
+    document.getElementById('user-display-role').textContent = user.role.toUpperCase();
+    document.getElementById('user-avatar').textContent = user.full_name[0].toUpperCase();
+    applyRoleUI();
+    showPage('dashboard');
+    loadDashboard();
+  } catch (e) {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('token');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+function hasPermission(perm) {
+  if (!currentUser) return false;
+  if (currentUser.role === 'admin' || currentUser.permissions.includes('all')) return true;
+  return currentUser.permissions.includes(perm);
+}
+
+function isAdmin() { return currentUser && currentUser.role === 'admin'; }
+
+// ═══════════════════════════════════════════
+// ROLE-BASED UI
+// ═══════════════════════════════════════════
+function applyRoleUI() {
+  // Admin section in sidebar
+  document.getElementById('nav-admin-section').style.display = isAdmin() ? 'block' : 'none';
+
+  // Add buttons — only show if user can input
+  const inputSections = ['project','client','employee','supplier','material','equipment'];
+  inputSections.forEach(s => {
+    const el = document.getElementById(`btn-add-${s}-wrap`);
+    if (el) el.style.display = hasPermission(`input_${s}s`) ? 'block' : 'none';
+  });
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(name))
+      n.classList.add('active');
+  });
+  const titles = {
+    dashboard:'Dashboard', projects:'Projects', clients:'Clients',
+    employees:'Employees', suppliers:'Suppliers', materials:'Materials',
+    equipment:'Equipment', payments:'Payments', users:'User Management'
+  };
+  document.getElementById('topbar-title').textContent = titles[name] || name;
+
+  // Load data for each page
+  if (name === 'projects') loadProjects();
+  if (name === 'clients') loadClients();
+  if (name === 'employees') loadEmployees();
+  if (name === 'suppliers') loadSuppliers();
+  if (name === 'materials') loadMaterials();
+  if (name === 'equipment') loadEquipment();
+  if (name === 'payments') loadPayments();
+  if (name === 'users') loadUsers();
+  if (name === 'reports') showPage_reports_check();
+}
+
+// ═══════════════════════════════════════════
+// API HELPERS
+// ═══════════════════════════════════════════
+async function apiFetch(endpoint) {
+  try {
+    const token = localStorage.getItem('token');
+    const res = await fetch(API + endpoint, {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    if (res.status === 401) { doLogout(); return []; }
+    return await res.json();
+  } catch { return []; }
+}
+
+async function apiPost(endpoint, data) {
+  try {
+    const token = localStorage.getItem('token');
+    const res = await fetch(API + endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(data)
+    });
+    return await res.json();
+  } catch (e) { return { error: e.message }; }
+}
+
+async function apiDelete(endpoint) {
+  try {
+    const token = localStorage.getItem('token');
+    const res = await fetch(API + endpoint, {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    return await res.json();
+  } catch (e) { return { error: e.message }; }
+}
+
+async function apiPut(endpoint, data) {
+  try {
+    const token = localStorage.getItem('token');
+    const res = await fetch(API + endpoint, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(data)
+    });
+    return await res.json();
+  } catch (e) { return { error: e.message }; }
+}
+
+let editingId = null;
+
+function openEditModal(type, data) {
+  editingId = null;
+  if (type === 'client') {
+    editingId = data.CLIENT_ID || data.client_id;
+    document.getElementById('c-id').value = editingId;
+    document.getElementById('c-id').disabled = true;
+    document.getElementById('c-name').value = data.CLIENT_NAME || data.client_name || '';
+    document.getElementById('c-address').value = data.ADDRESS || data.address || '';
+    document.getElementById('c-email').value = data.EMAIL || data.email || '';
+    document.getElementById('c-phone').value = data.PHONE_NO || data.phone_no || '';
+    document.querySelector('#modal-client .modal-title').textContent = 'Edit Client';
+    document.querySelector('#modal-client .btn-primary').setAttribute('onclick', 'submitClient(true)');
+    openModal('modal-client');
+  } else if (type === 'project') {
+    editingId = data.PROJECT_ID || data.project_id;
+    document.getElementById('p-id').value = editingId;
+    document.getElementById('p-id').disabled = true;
+    document.getElementById('p-name').value = data.PROJECT_NAME || data.project_name || '';
+    document.getElementById('p-location').value = data.SITE_LOCATION || data.site_location || '';
+    document.getElementById('p-client').value = data.CLIENT_ID || data.client_id || '';
+    document.getElementById('p-budget').value = data.TOTAL_BUDGET || data.total_budget || '';
+    document.getElementById('p-paid').value = data.AMOUNT_PAID || data.amount_paid || '';
+    document.querySelector('#modal-project .modal-title').textContent = 'Edit Project';
+    document.querySelector('#modal-project .btn-primary').setAttribute('onclick', 'submitProject(true)');
+    openModal('modal-project');
+  } else if (type === 'employee') {
+    editingId = data.EMPLOYEE_ID || data.employee_id;
+    document.getElementById('e-id').value = editingId;
+    document.getElementById('e-id').disabled = true;
+    document.getElementById('e-fname').value = data.FIRST_NAME || data.first_name || '';
+    document.getElementById('e-lname').value = data.LAST_NAME || data.last_name || '';
+    document.getElementById('e-category').value = data.STAFF_CATEGORY || data.staff_category || '';
+    document.getElementById('e-title').value = data.JOB_TITLE || data.job_title || '';
+    document.getElementById('e-reg').value = data.REGISTRATION_NUMBER || data.registration_number || '';
+    document.getElementById('e-cycle').value = data.PAYMENT_CYCLE || data.payment_cycle || '';
+    document.querySelector('#modal-employee .modal-title').textContent = 'Edit Employee';
+    document.querySelector('#modal-employee .btn-primary').setAttribute('onclick', 'submitEmployee(true)');
+    openModal('modal-employee');
+  } else if (type === 'supplier') {
+    editingId = data.SUPPLIER_ID || data.supplier_id;
+    document.getElementById('s-id').value = editingId;
+    document.getElementById('s-id').disabled = true;
+    document.getElementById('s-name').value = data.COMPANY_NAME || data.company_name || '';
+    document.getElementById('s-reg').value = data.REGISTRATION_NO || data.registration_no || '';
+    document.getElementById('s-contact').value = data.CONTACT_PERSON || data.contact_person || '';
+    document.getElementById('s-email').value = data.EMAIL_ADDRESS || data.email_address || '';
+    document.getElementById('s-phone').value = data.PHONE_NO || data.phone_no || '';
+    document.getElementById('s-address').value = data.PHYSICAL_ADDRESS || data.physical_address || '';
+    document.querySelector('#modal-supplier .modal-title').textContent = 'Edit Supplier';
+    document.querySelector('#modal-supplier .btn-primary').setAttribute('onclick', 'submitSupplier(true)');
+    openModal('modal-supplier');
+  } else if (type === 'material') {
+    editingId = data.MATERIAL_ID || data.material_id;
+    document.getElementById('m-id').value = editingId;
+    document.getElementById('m-id').disabled = true;
+    document.getElementById('m-name').value = data.MATERIAL_NAME || data.material_name || '';
+    document.getElementById('m-category').value = data.CATEGORY || data.category || '';
+    document.getElementById('m-units').value = data.UNITS || data.units || '';
+    document.getElementById('m-price').value = data.UNIT_PRICE || data['UNIT-PRICE'] || data.unit_price || '';
+    document.getElementById('m-supplier').value = data.SUPPLIER_ID || data.supplier_id || '';
+    document.querySelector('#modal-material .modal-title').textContent = 'Edit Material';
+    document.querySelector('#modal-material .btn-primary').setAttribute('onclick', 'submitMaterial(true)');
+    openModal('modal-material');
+  } else if (type === 'equipment') {
+    editingId = data.EQUIPMENT_ID || data.equipment_id;
+    document.getElementById('eq-id').value = editingId;
+    document.getElementById('eq-id').disabled = true;
+    document.getElementById('eq-name').value = data.EQUIPMENT_NAME || data.equipment_name || '';
+    document.getElementById('eq-serial').value = data.M_SERIAL_NUMBER || data.m_serial_number || '';
+    document.getElementById('eq-supplier').value = data.SUPPLIER_ID || data.supplier_id || '';
+    document.querySelector('#modal-equipment .modal-title').textContent = 'Edit Equipment';
+    document.querySelector('#modal-equipment .btn-primary').setAttribute('onclick', 'submitEquipment(true)');
+    openModal('modal-equipment');
+  }
+}
+
+function resetModal(modalId) {
+  editingId = null;
+  const modal = document.getElementById(modalId);
+  modal.querySelectorAll('input').forEach(i => { i.value = ''; i.disabled = false; });
+  modal.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+async function loadDashboard() {
+  const [projects, employees, suppliers, equipment, supPayments, empPayments] = await Promise.all([
+    apiFetch('/projects'), apiFetch('/employees'), apiFetch('/suppliers'),
+    apiFetch('/equipment'), apiFetch('/suppliers-payment'), apiFetch('/employee-payments')
+  ]);
+
+  document.getElementById('stat-projects').textContent = projects.length || 0;
+  document.getElementById('stat-employees').textContent = employees.length || 0;
+  document.getElementById('stat-suppliers').textContent = suppliers.length || 0;
+  document.getElementById('stat-equipment').textContent = equipment.length || 0;
+
+  // Net profit — admin only
+  if (isAdmin()) {
+    document.getElementById('profit-section').style.display = 'block';
+    const totalRevenue = projects.reduce((s, p) => s + (parseFloat(p.AMOUNT_PAID || p.amount_paid) || 0), 0);
+    const totalSupplier = supPayments.reduce((s, p) => s + (parseFloat(p.AMOUNT || p.amount) || 0), 0);
+    const totalEmployee = empPayments.reduce((s, p) => s + (parseFloat(p.AMOUNT || p.amount) || 0), 0);
+    const netProfit = totalRevenue - (totalSupplier + totalEmployee);
+    document.getElementById('profit-value').textContent = 'KES ' + fmt(netProfit);
+    document.getElementById('profit-revenue').textContent = 'KES ' + fmt(totalRevenue);
+    document.getElementById('profit-supplier').textContent = 'KES ' + fmt(totalSupplier);
+    document.getElementById('profit-employee').textContent = 'KES ' + fmt(totalEmployee);
+  }
+
+  // Recent projects table
+  const tbody = document.getElementById('dash-projects-body');
+  if (!projects.length) {
+    tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-text">No projects</div></div></td></tr>';
+  } else {
+    tbody.innerHTML = projects.slice(0, 6).map(p => `
+      <tr>
+        <td>${p.PROJECT_NAME || p.project_name || '—'}</td>
+        <td>${p.CLIENT_NAME || p.client_name || p.CLIENT_ID || '—'}</td>
+        <td>KES ${fmt(p.TOTAL_BUDGET || p.total_budget)}</td>
+        <td><span class="badge ${new Date(p.END_DATE||p.end_date) < new Date() ? 'badge-danger' : new Date(p.START_DATE||p.start_date) > new Date() ? 'badge-warning' : 'badge-success'}">${new Date(p.END_DATE||p.end_date) < new Date() ? 'Completed' : new Date(p.START_DATE||p.start_date) > new Date() ? 'Upcoming' : 'Active'}</span></td>
+      </tr>`).join('');
+  }
+
+  // Quick stats
+  const totalBudget = projects.reduce((s, p) => s + (parseFloat(p.TOTAL_BUDGET || p.total_budget) || 0), 0);
+  document.getElementById('quick-stats').innerHTML = `
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text2)">Total Project Budget</span>
+      <span style="font-size:13px;font-weight:600">KES ${fmt(totalBudget)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text2)">Materials in System</span>
+      <span style="font-size:13px;font-weight:600" id="qs-materials">—</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0">
+      <span style="font-size:13px;color:var(--text2)">Equipment Assigned</span>
+      <span style="font-size:13px;font-weight:600" id="qs-assigned">—</span>
+    </div>`;
+  apiFetch('/materials').then(m => {
+    const el = document.getElementById('qs-materials');
+    if (el) el.textContent = m.length || 0;
+  });
+  apiFetch('/equipment-assignments').then(a => {
+    const el = document.getElementById('qs-assigned');
+    if (el) el.textContent = a.length || 0;
+  });
+}
+
+// ═══════════════════════════════════════════
+// PROJECTS
+// ═══════════════════════════════════════════
+async function loadProjects() {
+  const data = await apiFetch('/projects');
+  const tbody = document.getElementById('projects-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">◈</div><div class="empty-text">No projects yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(p => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${p.PROJECT_ID||p.project_id}</span></td>
+      <td>${p.PROJECT_NAME||p.project_name}</td>
+      <td>${p.SITE_LOCATION||p.site_location}</td>
+      <td>${p.CLIENT_ID||p.client_id}</td>
+      <td style="font-size:12px;font-family:\'DM Mono\',monospace">${fmtDate(p.START_DATE||p.start_date)}</td>
+      <td style="font-size:12px;font-family:\'DM Mono\',monospace">${fmtDate(p.END_DATE||p.end_date)}</td>
+      <td>KES ${fmt(p.TOTAL_BUDGET||p.total_budget)}</td>
+      <td>KES ${fmt(p.AMOUNT_PAID||p.amount_paid)}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_projects') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("project", ${JSON.stringify(p)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/projects/${p.PROJECT_ID||p.project_id}','projects')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitProject(isEdit = false) {
+  const d = {
+    project_name: v('p-name'), site_location: v('p-location'), client_id: v('p-client'),
+    start_date: v('p-start'), end_date: v('p-end'), total_budget: v('p-budget'), amount_paid: v('p-paid')
+  };
+  const res = isEdit ? await apiPut('/projects/' + editingId, d) : await apiPost('/projects', { project_id: v('p-id'), ...d });
+  resetModal('modal-project');
+  handleRes(res, 'modal-project', loadProjects);
+}
+
+// ═══════════════════════════════════════════
+// CLIENTS
+// ═══════════════════════════════════════════
+async function loadClients() {
+  const data = await apiFetch('/clients');
+  const tbody = document.getElementById('clients-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">◎</div><div class="empty-text">No clients yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(c => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${c.CLIENT_ID||c.client_id}</span></td>
+      <td>${c.CLIENT_NAME||c.client_name}</td>
+      <td>${c.ADDRESS||c.address}</td>
+      <td>${c.EMAIL||c.email}</td>
+      <td>${c.PHONE_NO||c.phone_no}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_clients') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("client", ${JSON.stringify(c)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/clients/${c.CLIENT_ID||c.client_id}','clients')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitClient(isEdit = false) {
+  const d = { client_name: v('c-name'), address: v('c-address'), email: v('c-email'), phone_no: v('c-phone') };
+  const res = isEdit ? await apiPut('/clients/' + editingId, d) : await apiPost('/clients', { client_id: v('c-id'), ...d });
+  resetModal('modal-client');
+  handleRes(res, 'modal-client', loadClients);
+}
+
+// ═══════════════════════════════════════════
+// EMPLOYEES
+// ═══════════════════════════════════════════
+async function loadEmployees() {
+  const data = await apiFetch('/employees');
+  const tbody = document.getElementById('employees-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">◉</div><div class="empty-text">No employees yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(e => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${e.EMPLOYEE_ID||e.employee_id}</span></td>
+      <td>${e.FIRST_NAME||e.first_name} ${e.LAST_NAME||e.last_name}</td>
+      <td><span class="badge badge-info">${e.STAFF_CATEGORY||e.staff_category}</span></td>
+      <td>${e.JOB_TITLE||e.job_title}</td>
+      <td style="font-size:12px;font-family:\'DM Mono\',monospace">${e.HIRE_DATE||e.hire_date||'—'}</td>
+      <td>${e.PAYMENT_CYCLE||e.payment_cycle}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_employees') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("employee", ${JSON.stringify(e)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/employees/${e.EMPLOYEE_ID||e.employee_id}','employees')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitEmployee(isEdit = false) {
+  const d = {
+    first_name: v('e-fname'), last_name: v('e-lname'), staff_category: v('e-category'),
+    job_title: v('e-title'), reg_number: v('e-reg'), hire_date: v('e-hire'), payment_cycle: v('e-cycle')
+  };
+  const res = isEdit ? await apiPut('/employees/' + editingId, d) : await apiPost('/employees', { employee_id: v('e-id'), ...d });
+  resetModal('modal-employee');
+  handleRes(res, 'modal-employee', loadEmployees);
+}
+
+// ═══════════════════════════════════════════
+// SUPPLIERS
+// ═══════════════════════════════════════════
+async function loadSuppliers() {
+  const data = await apiFetch('/suppliers');
+  const tbody = document.getElementById('suppliers-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">◫</div><div class="empty-text">No suppliers yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(s => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${s.SUPPLIER_ID||s.supplier_id}</span></td>
+      <td>${s.COMPANY_NAME||s.company_name}</td>
+      <td style="font-family:\'DM Mono\',monospace;font-size:12px">${s.REGISTRATION_NO||s.registration_no}</td>
+      <td>${s.CONTACT_PERSON||s.contact_person}</td>
+      <td>${s.EMAIL_ADDRESS||s.email_address}</td>
+      <td>${s.PHONE_NO||s.phone_no}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_suppliers') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("supplier", ${JSON.stringify(s)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/suppliers/${s.SUPPLIER_ID||s.supplier_id}','suppliers')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitSupplier(isEdit = false) {
+  const d = { company_name: v('s-name'), reg_no: v('s-reg'), contact: v('s-contact'), email: v('s-email'), phone: v('s-phone'), address: v('s-address') };
+  const res = isEdit ? await apiPut('/suppliers/' + editingId, d) : await apiPost('/suppliers', { supplier_id: v('s-id'), ...d });
+  resetModal('modal-supplier');
+  handleRes(res, 'modal-supplier', loadSuppliers);
+}
+
+// ═══════════════════════════════════════════
+// MATERIALS
+// ═══════════════════════════════════════════
+async function loadMaterials() {
+  const data = await apiFetch('/materials');
+  const tbody = document.getElementById('materials-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">▣</div><div class="empty-text">No materials yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(m => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${m.MATERIAL_ID||m.material_id}</span></td>
+      <td>${m.MATERIAL_NAME||m.material_name}</td>
+      <td>${m.CATEGORY||m.category}</td>
+      <td>${m.UNITS||m.units}</td>
+      <td>KES ${fmt(m.UNIT_PRICE||m['UNIT-PRICE']||m.unit_price)}</td>
+      <td>${m.SUPPLIER_NAME||m.SUPPLIER_ID||m.supplier_id}</td>
+      <td>KES ${fmt(m.T_MATERIAL_PRICE||m.t_material_price)}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_materials') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("material", ${JSON.stringify(m)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/materials/${m.MATERIAL_ID||m.material_id}','materials')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitMaterial(isEdit = false) {
+  const units = parseFloat(v('m-units')) || 0;
+  const price = parseFloat(v('m-price')) || 0;
+  const d = { material_name: v('m-name'), category: v('m-category'), units, unit_price: price, supplier_id: v('m-supplier') };
+  const res = isEdit ? await apiPut('/materials/' + editingId, d) : await apiPost('/materials', { material_id: v('m-id'), ...d, t_material_price: units * price });
+  resetModal('modal-material');
+  handleRes(res, 'modal-material', loadMaterials);
+}
+
+// ═══════════════════════════════════════════
+// EQUIPMENT
+// ═══════════════════════════════════════════
+async function loadEquipment() {
+  const data = await apiFetch('/equipment');
+  const tbody = document.getElementById('equipment-body');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⬔</div><div class="empty-text">No equipment yet</div></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(e => `
+    <tr>
+      <td><span style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--accent)">${e.EQUIPMENT_ID||e.equipment_id}</span></td>
+      <td>${e.EQUIPMENT_NAME||e.equipment_name}</td>
+      <td style="font-family:\'DM Mono\',monospace;font-size:12px">${e.M_SERIAL_NUMBER||e.m_serial_number}</td>
+      <td style="font-size:12px">${fmtDate(e.PURCHASE_DATE||e.purchase_date)}</td>
+      <td style="font-size:12px">${fmtDate(e.LAST_SERVICE_DATE||e.last_service_date)}</td>
+      <td>${e.SUPPLIER_NAME||e.SUPPLIER_ID||e.supplier_id}</td>
+      <td style="display:flex;gap:6px">
+        ${hasPermission('input_equipment') ? `<button class="btn btn-secondary btn-sm" onclick='openEditModal("equipment", ${JSON.stringify(e)})'>Edit</button><button class="btn btn-danger btn-sm" onclick="deleteRecord('/equipment/${e.EQUIPMENT_ID||e.equipment_id}','equipment')">Del</button>` : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function submitEquipment(isEdit = false) {
+  const d = { equipment_name: v('eq-name'), serial_number: v('eq-serial'), purchase_date: v('eq-purchase'), last_service_date: v('eq-service'), supplier_id: v('eq-supplier') };
+  const res = isEdit ? await apiPut('/equipment/' + editingId, d) : await apiPost('/equipment', { equipment_id: v('eq-id'), ...d });
+  resetModal('modal-equipment');
+  handleRes(res, 'modal-equipment', loadEquipment);
+}
+
+// ═══════════════════════════════════════════
+// PAYMENTS
+// ═══════════════════════════════════════════
+async function loadPayments() {
+  // HR cannot see payments
+  if (currentUser.role === 'hr') {
+    document.getElementById('payments-content').style.display = 'none';
+    document.getElementById('payments-denied').style.display = 'flex';
+    return;
+  }
+  document.getElementById('payments-content').style.display = 'block';
+  document.getElementById('payments-denied').style.display = 'none';
+
+  // Secretary cannot add payments
+  const canInput = isAdmin();
+  document.getElementById('btn-add-supplier-payment').style.display = canInput ? 'block' : 'none';
+  document.getElementById('btn-add-employee-payment').style.display = canInput ? 'block' : 'none';
+
+  // Secretary cannot see employee payments
+  if (currentUser.role === 'secretary') {
+    document.getElementById('employee-payments-card').style.opacity = '0.4';
+    document.getElementById('employee-payments-card').style.pointerEvents = 'none';
+  }
+
+  const [supPay, empPay] = await Promise.all([
+    apiFetch('/suppliers-payment'),
+    apiFetch('/employee-payments')
+  ]);
+
+  // Supplier payments
+  const sb = document.getElementById('supplier-payments-body');
+  if (!supPay.length) {
+    sb.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-text">No records</div></div></td></tr>';
+  } else {
+    sb.innerHTML = supPay.map(p => `
+      <tr>
+        <td style="font-family:\'DM Mono\',monospace;font-size:12px">${p.TRANSACTION_ID||p.transaction_id}</td>
+        <td style="font-size:12px">${fmtDate(p.TRANSACTION_DATE||p.transaction_date)}</td>
+        <td>KES ${fmt(p.AMOUNT||p.amount)}</td>
+        <td>${p.REFERENCE_ID||p.reference_id}</td>
+        <td>${p.PAYMENT_METHOD||p.payment_method}</td>
+        <td><span class="badge ${(p.STATUS||p.status)==='Cleared'?'badge-success':'badge-warning'}">${p.STATUS||p.status}</span></td>
+      </tr>`).join('');
+  }
+
+  // Employee payments
+  const eb = document.getElementById('employee-payments-body');
+  if (!empPay.length) {
+    eb.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-text">No records</div></div></td></tr>';
+  } else {
+    eb.innerHTML = empPay.map(p => `
+      <tr>
+        <td style="font-family:\'DM Mono\',monospace;font-size:12px">${p.TRANSACTION_ID||p.transaction_id}</td>
+        <td style="font-size:12px">${fmtDate(p.TRANSACTION_DATE||p.transaction_date)}</td>
+        <td>KES ${fmt(p.AMOUNT||p.amount)}</td>
+        <td>${p.REFERENCE_ID||p.reference_id}</td>
+        <td>${p.PAYMENT_METHOD||p.payment_method}</td>
+        <td><span class="badge ${(p.STATUS||p.status)==='Cleared'?'badge-success':'badge-warning'}">${p.STATUS||p.status}</span></td>
+      </tr>`).join('');
+  }
+}
+
+async function submitSupplierPayment() {
+  const d = {
+    transaction_id: v('sp-id'), reference_id: v('sp-supplier'),
+    amount: v('sp-amount'), transaction_date: v('sp-date'),
+    payment_method: v('sp-method'), status: v('sp-status')
+  };
+  const res = await apiPost('/suppliers-payment', d);
+  handleRes(res, 'modal-supplier-payment', loadPayments);
+}
+
+async function submitEmployeePayment() {
+  const d = {
+    reference_id: v('ep-employee'), amount: v('ep-amount'),
+    transaction_date: v('ep-date'), payment_method: v('ep-method'), status: v('ep-status')
+  };
+  const res = await apiPost('/employee-payments', d);
+  handleRes(res, 'modal-employee-payment', loadPayments);
+}
+
+// ═══════════════════════════════════════════
+// USERS
+// ═══════════════════════════════════════════
+function loadUsers() {
+  if (!isAdmin()) {
+    document.getElementById('users-content').style.display = 'none';
+    document.getElementById('users-denied').style.display = 'flex';
+    return;
+  }
+  document.getElementById('users-content').style.display = 'block';
+  document.getElementById('users-denied').style.display = 'none';
+
+  const tbody = document.getElementById('users-body');
+  tbody.innerHTML = USERS.map((u, i) => `
+    <tr>
+      <td style="font-family:\'DM Mono\',monospace;font-size:12px">${u.username}</td>
+      <td>${u.name}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-warning':u.role==='secretary'?'badge-info':'badge-success'}">${u.role}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${u.permissions.includes('all') ? 'Full Access' : u.permissions.slice(0,3).join(', ') + (u.permissions.length > 3 ? '...' : '')}</td>
+      <td>${u.username !== 'admin' ? `<button class="btn btn-danger btn-sm" onclick="deleteUser(${i})">Del</button>` : '—'}</td>
+    </tr>`).join('');
+}
+
+function deleteUser(i) {
+  if (!confirm('Delete this user?')) return;
+  USERS.splice(i, 1);
+  loadUsers();
+  showToast('User deleted', 'success');
+}
+
+function updatePermUI() {
+  const role = document.getElementById('u-role').value;
+  const checks = document.querySelectorAll('#perm-grid input[type=checkbox]');
+  const presets = {
+    hr: ['view_projects','view_clients','view_employees','view_suppliers','view_materials','view_equipment'],
+    secretary: ['view_projects','input_projects','view_clients','input_clients','view_employees','input_employees','view_suppliers','input_suppliers','view_materials','input_materials','view_equipment','input_equipment'],
+    custom: []
+  };
+  checks.forEach(c => {
+    c.checked = role !== 'custom' && presets[role].includes(c.value);
+    c.disabled = role !== 'custom';
+  });
+}
+
+function submitUser() {
+  const username = v('u-username');
+  const name = v('u-name');
+  const password = v('u-password');
+  const role = v('u-role') || document.getElementById('u-role').value;
+  if (!username || !name || !password) { showToast('Fill all required fields', 'error'); return; }
+  if (USERS.find(u => u.username === username)) { showToast('Username already exists', 'error'); return; }
+  const permissions = Array.from(document.querySelectorAll('#perm-grid input:checked')).map(c => c.value);
+  USERS.push({ username, name, password, role, permissions });
+  closeModal('modal-user');
+  loadUsers();
+  showToast('User created successfully', 'success');
+}
+
+// ═══════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════
+async function deleteRecord(endpoint, reload) {
+  if (!confirm('Delete this record?')) return;
+  const res = await apiDelete(endpoint);
+  if (res.error) { showToast(res.error, 'error'); return; }
+  showToast('Record deleted', 'success');
+  if (reload === 'projects') loadProjects();
+  if (reload === 'clients') loadClients();
+  if (reload === 'employees') loadEmployees();
+  if (reload === 'suppliers') loadSuppliers();
+  if (reload === 'materials') loadMaterials();
+  if (reload === 'equipment') loadEquipment();
+}
+
+// ═══════════════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════
+function v(id) { return document.getElementById(id)?.value || ''; }
+
+function fmt(n) {
+  const num = parseFloat(n) || 0;
+  return num.toLocaleString('en-KE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try { return new Date(d).toLocaleDateString('en-KE', { day:'2-digit', month:'short', year:'numeric' }); }
+  catch { return d; }
+}
+
+function filterTable(tableId, query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function handleRes(res, modalId, reloadFn) {
+  if (res && res.error) { showToast('Error: ' + res.error, 'error'); return; }
+  closeModal(modalId);
+  showToast('Saved successfully', 'success');
+  if (reloadFn) reloadFn();
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `show ${type}`;
+  setTimeout(() => { t.className = ''; }, 3500);
+}
+
+// ═══════════════════════════════════════════
+// REPORTS
+// ═══════════════════════════════════════════
+const reportTitles = {
+  'client-budget': 'Client Budget Summary',
+  'employee-category': 'Employee Categories',
+  'supplier-materials': 'Supplier Materials Cost',
+  'project-profit': 'Project Net Profit',
+  'supplier-equipment': 'Equipment per Supplier',
+  'budget-ranking': 'Project Budget Ranking',
+  'payment-running-total': 'Employee Payment Running Totals'
+};
+
+let currentReportData = [];
+let currentReportName = '';
+
+function showPage_reports_check() {
+  if (!isAdmin()) {
+    document.getElementById('reports-content').style.display = 'none';
+    document.getElementById('reports-denied').style.display = 'flex';
+  } else {
+    document.getElementById('reports-content').style.display = 'block';
+    document.getElementById('reports-denied').style.display = 'none';
+  }
+}
+
+async function loadReport(name) {
+  currentReportName = name;
+  document.getElementById('report-empty').style.display = 'none';
+  document.getElementById('report-card').style.display = 'block';
+  document.getElementById('project-summary-section').style.display = 'none';
+  if (document.getElementById('explain-plan-section')) document.getElementById('explain-plan-section').style.display = 'none';
+  document.getElementById('report-title').textContent = reportTitles[name] || name;
+  document.getElementById('report-tbody').innerHTML = '<tr><td colspan="10" style="text-align:center;padding:20px;color:var(--text3)">Loading...</td></tr>';
+
+  // Update tab buttons
+  document.querySelectorAll('#report-tabs button').forEach(b => {
+    b.className = b.getAttribute('onclick').includes(name) ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+  });
+
+  const data = await apiFetch('/reports/' + name);
+  currentReportData = data;
+
+  if (!data.length) {
+    document.getElementById('report-tbody').innerHTML = '<tr><td colspan="10"><div class="empty-state"><div class="empty-text">No data available</div></div></td></tr>';
+    return;
+  }
+
+  // Build headers from keys
+  const keys = Object.keys(data[0]);
+  document.getElementById('report-thead').innerHTML = '<tr>' + keys.map(k =>
+    '<th>' + k.replace(/_/g,' ') + '</th>'
+  ).join('') + '</tr>';
+
+  // Build rows
+  const currencyCols = ['BUDGET','COST','PAID','PROFIT','AMOUNT','REVENUE','TOTAL_BUDGET','CLIENT_TOTAL','RUNNING_TOTAL','MOVING_AVG','EMPLOYEE_MAX_PAYMENT'];
+  const rankCols = ['RANK','PCT','COUNT','TOTAL_EMPLOYEES','TOTAL_MATERIALS','TOTAL_EQUIPMENT','TOTAL_PROJECTS','SECONDS_ACTIVE','SIZE_KB'];
+
+  document.getElementById('report-tbody').innerHTML = data.map(row =>
+    '<tr>' + keys.map(k => {
+      const val = row[k];
+      if (val === null || val === undefined) return '<td>—</td>';
+      if (k.includes('DATE') && val) return '<td style="font-size:12px;font-family:DM Mono,monospace">' + fmtDate(val) + '</td>';
+      if (rankCols.some(r => k.includes(r))) return '<td style="font-family:DM Mono,monospace">' + val + (k.includes('PCT') ? '%' : '') + '</td>';
+      if (typeof val === 'number' && currencyCols.some(c => k.includes(c))) return '<td>KES ' + fmt(val) + '</td>';
+      return '<td>' + val + '</td>';
+    }).join('') + '</tr>'
+  ).join('');
+}
+
+function exportReport() {
+  if (!currentReportData.length) return;
+  const keys = Object.keys(currentReportData[0]);
+  const csv = [keys.join(','), ...currentReportData.map(row =>
+    keys.map(k => JSON.stringify(row[k] ?? '')).join(',')
+  )].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = currentReportName + '_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+}
+
+async function loadExplainPlan() {
+  document.getElementById('report-empty').style.display = 'none';
+  document.getElementById('report-card').style.display = 'none';
+  document.getElementById('project-summary-section').style.display = 'none';
+  document.getElementById('explain-plan-section').style.display = 'block';
+
+  // Update tab buttons
+  document.querySelectorAll('#report-tabs button').forEach(b => {
+    b.className = b.textContent.includes('Query Optimizer') ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+  });
+
+  const data = await apiFetch('/reports/explain-plan');
+  if (data.error) { showToast(data.error, 'error'); return; }
+
+  // Show index status
+  const statusEl = document.getElementById('index-status');
+  if (data.indexes_active) {
+    statusEl.style.background = 'rgba(0,212,170,0.1)';
+    statusEl.style.border = '1px solid rgba(0,212,170,0.3)';
+    statusEl.style.color = 'var(--accent3)';
+    statusEl.innerHTML = '✓ Indexes are ACTIVE — Oracle is using INDEX RANGE SCAN (optimized)';
+  } else {
+    statusEl.style.background = 'rgba(255,68,102,0.1)';
+    statusEl.style.border = '1px solid rgba(255,68,102,0.3)';
+    statusEl.style.color = 'var(--danger)';
+    statusEl.innerHTML = '✗ No indexes — Oracle is using FULL TABLE SCAN (slower)';
+  }
+
+  // Show plan
+  const tbody = document.getElementById('explain-tbody');
+  if (!data.plan.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text3)">No plan data</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.plan.map(row => `
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:12px">${row.OPERATION||'—'}</td>
+      <td><span class="badge ${(row.OPTIONS||'').includes('FULL') ? 'badge-danger' : 'badge-success'}">${row.OPTIONS||'—'}</span></td>
+      <td style="font-size:12px">${row.OBJECT_NAME||'—'}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px">${row.COST||'—'}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px">${row.CARDINALITY||'—'}</td>
+    </tr>`).join('');
+}
+
+function showProjectSummaryInput() {
+  document.getElementById('report-empty').style.display = 'none';
+  document.getElementById('report-card').style.display = 'none';
+  document.getElementById('project-summary-section').style.display = 'block';
+  document.getElementById('summary-result').style.display = 'none';
+  document.getElementById('summary-error').style.display = 'none';
+  // Update tab buttons
+  document.querySelectorAll('#report-tabs button').forEach(b => {
+    b.className = b.textContent.includes('Project Summary') ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+  });
+}
+
+async function fetchProjectSummary() {
+  const id = document.getElementById('summary-project-id').value.trim().toUpperCase();
+  if (!id) { showToast('Enter a Project ID', 'error'); return; }
+  document.getElementById('summary-result').style.display = 'none';
+  document.getElementById('summary-error').style.display = 'none';
+  const data = await apiFetch('/reports/project-summary/' + id);
+  if (data.error) {
+    document.getElementById('summary-error').textContent = data.error;
+    document.getElementById('summary-error').style.display = 'block';
+    return;
+  }
+  document.getElementById('sum-name').textContent = data.project_name;
+  document.getElementById('sum-client').textContent = data.client_name;
+  document.getElementById('sum-budget').textContent = 'KES ' + fmt(data.total_budget);
+  document.getElementById('sum-paid').textContent = 'KES ' + fmt(data.amount_paid);
+  document.getElementById('sum-remaining').textContent = 'KES ' + fmt(data.amount_remaining);
+  document.getElementById('summary-result').style.display = 'block';
+}
+
+// Allow Enter key on login
+document.getElementById('login-password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+</script>
+</body>
+</html>
